@@ -1,7 +1,5 @@
 # Home
 
-# Guides
-
 ## Datablock Guides
 * [Creating your first level]()
 * [Warden objectives and You]()
