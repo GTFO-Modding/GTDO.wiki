@@ -176,3 +176,91 @@ If false, this datablock will not be allowed to be referenced.
 
 ### persistentID - uint
 The unique identifier of this ArchetypeDataBlock entry
+
+***
+
+# Special Types:
+## eWeaponFireMode : Enum
+* 0 - Semi
+* 1 - Burst
+* 2 - Auto
+* 3 - SemiBurst
+* 10 - SentryGunSemi
+* 11 - SentryGunAuto
+* 12 - SentryGunBurst
+* 13 - SentryGunShotgunSemi
+
+## AgentMode : Enum
+* 0 - None
+* 1 - RegenerationCap
+* 2 - RegenerationSpeed
+* 3 - HealSupport
+* 4 - ReviveSpeedSupport
+* 5 - ReviveStartHealthSupport
+* 6 - MeleeResistance
+* 7 - ProjectileResistance
+* 8 - InfectionResistance
+* 50 - PistolDamage
+* 51 - SMGDamage
+* 52 - DMRDamage
+* 53 - AssaultRifleDamage
+* 54 - CarbineDamage
+* 55 - AutoPistolDamage
+* 56 - HELDamage
+* 58 - ShotgunDamage
+* 59 - RevolverDamage
+* 60 - SniperDamage
+* 61 - BurstCannonDamage
+* 62 - MachineGunDamage
+* 63 - MachinePistolDamage
+* 64 - RifleDamage
+* 65 - BurstRifleDamage
+* 66 - DoubleTapRifle
+* 67 - BullpupRifleDamage
+* 68 - CombatShotgunDamage
+* 69 - ChokeModShotgunDamage
+* 70 - StandardWeaponDamage
+* 71 - SpecialWeaponDamage
+* 100 - GlueStrength
+* 101 - GlueEfficiency
+* 102 - SentryGunSpeed
+* 103 - SentryGunDamage
+* 104 - SentryGunLongRangeDamage
+* 105 - SentryGunShortRangeDamage
+* 106 - TripMineDamage
+* 107 - ScannerRechargeSpeed
+* 108 - AmmoSupport
+* 150 - HackingProficiency
+* 151 - ComputerProcessingSpeed
+* 152 - InitialAmmoStandard
+* 153 - InitialAmmoSpecial
+* 154 - InitialAmmoTool
+* 155 - FogRepellerEffect
+* 156 - GlowstickEffect
+* 157 - BioscanSpeed
+* 200 - MeleeDamage
+
+## WeaponAnimSequenceItem
+Lists of the WeaponAnimSequenceItem class are used by a number of datablocks to control weapon animation sequences. 
+
+### TriggerTime - Float
+The time in seconds, after the previous item in the list, at which this item should play
+
+### Type - eWeaponAnimSequenceItemType
+Controls how the game handles this animation sequence item. See eWeaponAnimSequenceItemType for more info
+
+### StringData - String
+The String Data associated with this animation sequence item. Handled differently depending on the Type of this animation sequence item
+
+## eWeaponAnimSequenceItemType : Enum
+Used by WeaponAnimSequenceItem to control the behavior of the animation sequence item.
+* 0 - WeaponMovementAnim - Animate the First Person Weapon Holder using StringData as an animation clip name
+* 1 - FrontPartAnim - Animate the weapon's Front Part using StringData as an animation clip name
+* 2 - LeftHandAnim - Animate the FPS arms (animation layer 5) using StringData as an animation clip name
+* 3 - LeftHandMagAnim - Animate the FPS arms using the magazine’s animation. _No StringData input required_
+* 4 - ReceiverAnim - Animate the weapon’s receiver part using StringData as an animation clip name
+* 5 - Sound - Play a sound event using StringData as a sound event ID
+* 6 - DoUpdateAmmo - Reload the ammo count on the weapon's magazine. _No StringData input required_
+* 7 - Empty - Dont do anything. Typically used at the very end of an animation sequence to set the sequence's overall length. _No StringData input required_
+* 8 - StockAnim - Animate the weapon's Stock Part using StringData as an animation clip name
+* 9 - RightHandAnim - Animate the FPS Arms (animation layer 6) using StringData as an animation clip name
